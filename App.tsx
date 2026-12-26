@@ -9,14 +9,17 @@ const RULES: [RegExp, Source][] = [
   [/^youtube\.com\/live\/[\w-]{11}/i, { platform: 'YouTube', kind: 'трансляция или её запись' }],
   [/^(youtube\.com\/watch\?(.*&)?v=|youtu\.be\/)[\w-]{11}/i, { platform: 'YouTube', kind: 'видео' }],
   [/^youtube\.com\/shorts\/[\w-]{11}/i, { platform: 'YouTube', kind: 'Shorts' }],
-  [/^youtube\.com\/(@[^/?#\s]+|channel\/[\w-]+)/i, { platform: 'YouTube', kind: 'канал' }],
-  [/^twitch\.tv\/videos\/\d+/i, { platform: 'Twitch', kind: 'запись стрима (VOD)' }],
+  [/^youtube\.com\/(@[^/?#\s]+|(channel|c|user)\/[^/?#\s]+)/i, { platform: 'YouTube', kind: 'канал' }],
+  [/^twitch\.tv\/(videos|\w+\/(v|video))\/\d+/i, { platform: 'Twitch', kind: 'запись стрима (VOD)' }],
   [/^(clips\.twitch\.tv\/[\w-]+|twitch\.tv\/\w+\/clip\/[\w-]+)/i, { platform: 'Twitch', kind: 'клип' }],
-  [/^twitch\.tv\/\w+\/?($|\?)/i, { platform: 'Twitch', kind: 'канал' }],
+  [/^twitch\.tv\/\w+(\/(videos|clips|about|schedule))?\/?($|\?)/i, { platform: 'Twitch', kind: 'канал' }],
 ];
 
 function detect(link: string): Source | null {
-  const clean = link.trim().replace(/^https?:\/\//i, '').replace(/^(www|m)\./i, '');
+  // Берём саму ссылку, даже если вместе с ней вставили текст
+  const clean = link.match(
+    /(?:^|\s)(?:https?:\/\/)?(?:(?:www|m|go)\.)?((?:clips\.twitch\.tv|twitch\.tv|youtube\.com|youtu\.be)\/\S*)/i,
+  )?.[1] ?? '';
   return RULES.find(([rule]) => rule.test(clean))?.[1] ?? null;
 }
 
