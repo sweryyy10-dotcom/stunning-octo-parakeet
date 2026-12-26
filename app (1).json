@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "AI CLIPPER",
+    "slug": "ai-clip",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": { "package": "com.aiclipper.app" },
+    "extra": {
+      "eas": { "projectId": "24b33bce-49d5-4286-bc17-39f15a2e4a46" }
+    }
+  }
+}
